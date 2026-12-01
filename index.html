@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0c0e">
-<title>CDI AM6</title>
+<title>R.M Racing · CDI AM6</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow+Semi+Condensed:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -163,8 +163,18 @@
   nav{background:rgba(18,19,23,.92)}
   @media (min-width:900px){nav{background:rgba(11,12,14,.88)} nav button.sel{border-color:var(--accent);background:rgba(255,31,20,.1)}}
   nav button.sel{color:var(--text)}
-  nav button.sel .ico{background:rgba(255,31,20,.18)}
-  .logo{background:var(--accent);box-shadow:0 6px 18px -6px rgba(255,31,20,.6)}
+  nav button.sel .ico{background:rgba(255,31,20,.16);color:var(--accent)}
+  /* icone del menu: disegni a linea, prendono il colore della scritta */
+  nav .ico{display:grid;place-items:center;height:30px;width:54px;margin:0 auto 4px;line-height:0}
+  nav .ico svg{width:21px;height:21px;display:block;transition:transform .45s var(--spring,ease)}
+  nav button:active .ico svg{transform:scale(.88)}
+  nav button.sel .ico svg{stroke-width:2}
+  @media (min-width:900px){nav .ico{height:28px;width:28px;border-radius:50%}nav .ico svg{width:18px;height:18px}nav button.sel .ico{background:rgba(255,31,20,.16)!important}}
+  /* logo e scritta come il sito (R.M RACING) */
+  .logo{width:52px;height:37px;flex:none;background:none;border-radius:0;box-shadow:none}
+  header h1{font-size:23px;letter-spacing:.08em;line-height:1}
+  header h1 em{font-style:normal;color:var(--accent)}
+  header h1 small{font-size:10.5px;letter-spacing:.24em;margin-top:5px}
   button:hover:not(:disabled){border-color:rgba(255,255,255,.22)}
   button.primary{background:var(--accent);color:#fff;box-shadow:0 8px 22px -10px rgba(255,31,20,.7)}
   button.primary:hover:not(:disabled){background:#ff3a30}
@@ -253,7 +263,13 @@
   @media (max-width:560px){
     header{gap:10px;padding:10px 12px}
     header h1 small{display:none}
-    header h1{white-space:nowrap;font-size:20px}
+    header h1{white-space:nowrap;font-size:19px;letter-spacing:.06em}
+    .logo{width:40px;height:29px}
+    header .chip{padding:5px 9px}
+    #stText{display:inline-block;max-width:110px;vertical-align:middle}
+    /* da collegato basta il pallino verde: lascia spazio a "Scollega" */
+    header:has(#btnDisconnect:not(.hidden)) #stText{display:none}
+    header .sp{min-width:0}
     #stText{max-width:96px;overflow:hidden;text-overflow:ellipsis}
     #demoCard .row button,#connectCard .row button{flex-basis:100%}
     button{letter-spacing:.1em}
@@ -263,19 +279,33 @@
 </head>
 <body>
 <header>
-  <div class="logo">AM6</div>
-  <h1>CDI AM6<small>centralina programmabile</small></h1>
+  <svg class="logo" viewBox="16 14 168 112" aria-hidden="true">
+    <path d="M46.33 84L37.71 81.43A65 65 0 0 1 44.52 66.13L52.2 70.82A56 56 0 0 0 46.33 84Z" fill="#3A3D45"/>
+    <path d="M53.9 68.2L45.59 62.47A66.1 66.1 0 0 1 56.98 49.81L63.56 57.48A56 56 0 0 0 53.9 68.2Z" fill="#4A4E57"/>
+    <path d="M65.99 55.51L59.18 46.62A67.2 67.2 0 0 1 74.18 37.96L78.48 48.3A56 56 0 0 0 65.99 55.51Z" fill="#5B5F69"/>
+    <path d="M81.4 47.18L77.31 35.58A68.3 68.3 0 0 1 94.52 31.92L95.51 44.18A56 56 0 0 0 81.4 47.18Z" fill="#6C717B"/>
+    <path d="M98.63 44.02L98.3 30.62A69.4 69.4 0 0 1 116.08 32.49L112.98 45.52A56 56 0 0 0 98.63 44.02Z" fill="#7E838D"/>
+    <path d="M116 46.33L120.14 32.44A70.5 70.5 0 0 1 136.73 39.82L129.18 52.2A56 56 0 0 0 116 46.33Z" fill="#9196A0"/>
+    <path d="M131.8 53.9L140.66 41.06A71.6 71.6 0 0 1 154.36 53.4L142.52 63.56A56 56 0 0 0 131.8 53.9Z" fill="#A2A7B0"/>
+    <path d="M144.49 65.99L157.75 55.84A72.7 72.7 0 0 1 167.12 72.06L151.7 78.48A56 56 0 0 0 144.49 65.99Z" fill="#FF1F14"/>
+    <path d="M152.82 81.4L169.61 75.49A73.8 73.8 0 0 1 173.56 94.08L155.82 95.51A56 56 0 0 0 152.82 81.4Z" fill="#FF1F14"/>
+    <path d="M155.98 98.63L174.88 98.17A74.9 74.9 0 0 1 172.86 117.36L154.48 112.98A56 56 0 0 0 155.98 98.63Z" fill="#FF1F14"/>
+    <path d="M22.73 79.29A80 80 0 0 1 177.27 120.71" fill="none" stroke="#F2F2F3" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M146.36 81.27 L101.2 102.97 L91.66 103.37 L98.8 97.03 Z" fill="#FF1F14" stroke="#FF1F14" stroke-width=".8" stroke-linejoin="round"/>
+    <circle cx="100" cy="100" r="6" fill="#0B0C0E" stroke="#FF1F14" stroke-width="3"/>
+  </svg>
+  <h1>R.M <em>RACING</em><small>CDI AM6 · centralina</small></h1>
   <div class="sp"></div>
   <div class="chip"><span id="dot" class="dot"></span><span id="stText">Non collegato</span></div>
   <button id="btnDisconnect" class="small ghost hidden">Scollega</button>
 </header>
 
 <nav>
-  <button data-tab="dash" class="sel"><span class="ico">⏱️</span>Cruscotto</button>
-  <button data-tab="map"><span class="ico">📈</span>Mappe</button>
-  <button data-tab="set"><span class="ico">⚙️</span>Motore</button>
-  <button data-tab="stat"><span class="ico">📊</span>Statistiche</button>
-  <button data-tab="con"><span class="ico">⌨️</span>Console</button>
+  <button data-tab="dash" class="sel"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 16a8.5 8.5 0 1 1 17 0"/><path d="M12 16l4.5-5"/><circle cx="12" cy="16" r="1.6"/><path d="M6 16h.01M18 16h.01M7.7 10.3h.01M12 7.5v.01"/></svg></span>Cruscotto</button>
+  <button data-tab="map"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4v16h17"/><path d="M6.5 15.5c2-6 4-8 6-6s3.5 3 6-1.5"/><circle cx="12.5" cy="9.5" r="1.3"/></svg></span>Mappe</button>
+  <button data-tab="set"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-6M4 11V3M12 21v-9M12 8V3M20 21v-4M20 13V3"/><path d="M1.5 15h5M9.5 8h5M17.5 17h5"/></svg></span>Motore</button>
+  <button data-tab="stat"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><rect x="5.5" y="11" width="3" height="6" rx=".8"/><rect x="10.5" y="6" width="3" height="11" rx=".8"/><rect x="15.5" y="9" width="3" height="8" rx=".8"/></svg></span>Statistiche</button>
+  <button data-tab="con"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M6.5 9.5l3 2.5-3 2.5M12 15h5"/></svg></span>Console</button>
 </nav>
 
 <main>
