@@ -169,6 +169,16 @@
   nav .ico svg{width:21px;height:21px;display:block;transition:transform .45s var(--spring,ease)}
   nav button:active .ico svg{transform:scale(.88)}
   nav button.sel .ico svg{stroke-width:2}
+  /* icone a linea dentro testi e pulsanti */
+  .ic{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.25em;flex:none;font-style:normal}
+  .ic svg{width:100%;height:100%;display:block}
+  button .ic{margin-right:.5em}
+  button.small .ic{width:1.35em;height:1.35em}
+  td button .ic{margin:0;width:18px;height:18px}
+  .mc-ico .ic{width:22px;height:22px;color:var(--mc)}
+  .detail h3 .ic{width:26px;height:26px;color:var(--mc);vertical-align:-.15em}
+  .banner .ic,.hint .ic{color:currentColor;margin-right:2px}
+  .activechip .ic{width:15px;height:15px}
   @media (min-width:900px){nav .ico{height:28px;width:28px;border-radius:50%}nav .ico svg{width:18px;height:18px}nav button.sel .ico{background:rgba(255,31,20,.16)!important}}
   /* logo e scritta come il sito (R.M RACING) */
   .logo{width:52px;height:37px;flex:none;background:none;border-radius:0;box-shadow:none}
@@ -244,7 +254,7 @@
   /* la curva si disegna quando cambi mappa */
   .draw-in{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .85s var(--io) forwards}
   @keyframes draw{to{stroke-dashoffset:0}}
-  #mapChart polygon{animation:fadein .6s var(--out)}
+  .fade-in{animation:fadein .6s var(--out)}
   @keyframes fadein{from{opacity:0}}
   /* schede, riquadri e scritte */
   nav button,nav .ico{transition:color .3s,background-color .3s,border-color .3s}
@@ -318,11 +328,11 @@
       Intanto puoi provare l'app con il simulatore.
     </div>
     <div class="row">
-      <button id="btnConnect" class="primary grow">🔵 Collega la centralina</button>
+      <button id="btnConnect" class="primary grow"><i class="ic" data-ic="bt"></i>Collega la centralina</button>
     </div>
     <div class="row" style="margin-top:8px">
       <button id="btnConnectAll" class="grow">Non la trovo: mostra tutti</button>
-      <button id="btnDemo" class="grow">🧪 Prova col simulatore</button>
+      <button id="btnDemo" class="grow"><i class="ic" data-ic="flask"></i>Prova col simulatore</button>
     </div>
     <p class="muted" style="margin-bottom:0">Accendi il quadro (la centralina deve essere alimentata), poi premi “Collega” e scegli il modulo (di solito <b>CDI_AM6</b>, <b>HMSoft</b> o <b>BT05</b>). Le mappe puoi guardarle e prepararle anche senza centralina.</p>
   </div>
@@ -330,8 +340,8 @@
   <div id="demoCard" class="card hidden">
     <h2>Simulatore (nessuna centralina vera)</h2>
     <div class="row">
-      <button id="demoEngine" class="grow">▶️ Accendi motore finto</button>
-      <button id="demoReset" class="grow">🔄 Riavvia Arduino finto</button>
+      <button id="demoEngine" class="grow"><i class="ic" data-ic="play"></i>Accendi motore finto</button>
+      <button id="demoReset" class="grow"><i class="ic" data-ic="refresh"></i>Riavvia Arduino finto</button>
     </div>
   </div>
 
@@ -363,23 +373,23 @@
   <!-- ===================== MAPPE ===================== -->
   <section id="tab-map" class="tab">
     <div class="runBanner banner warn hidden"></div>
-    <div id="testBanner" class="banner warn hidden">🧪 <b>Modalità test attiva</b>: la centralina ignora la curva (scintilla fissa sul pick-up, limitatore 4000). Disattivala nella scheda <b>Motore</b> dopo aver misurato l'angolo.</div>
+    <div id="testBanner" class="banner warn hidden"><i class="ic" data-ic="flask"></i> <b>Modalità test attiva</b>: la centralina ignora la curva (scintilla fissa sul pick-up, limitatore 4000). Disattivala nella scheda <b>Motore</b> dopo aver misurato l'angolo.</div>
 
     <div class="mapcards" id="mapCards">
       <button class="mapcard" data-map="street" style="--mc:var(--street)">
-        <div class="mc-head"><span class="mc-ico">🛣️</span>Stradale</div>
+        <div class="mc-head"><span class="mc-ico"><i class="ic" data-ic="road"></i></span>Stradale</div>
         <div class="mc-sub">Prudente · motore originale</div>
         <svg class="mc-prev" viewBox="0 0 200 64" preserveAspectRatio="none"></svg>
         <span class="badge hidden">● sulla centralina</span>
       </button>
       <button class="mapcard" data-map="sport" style="--mc:var(--sport)">
-        <div class="mc-head"><span class="mc-ico">🏁</span>Sportiva</div>
+        <div class="mc-head"><span class="mc-ico"><i class="ic" data-ic="flag"></i></span>Sportiva</div>
         <div class="mc-sub">Espansione · gruppo elaborato</div>
         <svg class="mc-prev" viewBox="0 0 200 64" preserveAspectRatio="none"></svg>
         <span class="badge hidden">● sulla centralina</span>
       </button>
       <button class="mapcard" data-map="custom" style="--mc:var(--custom)">
-        <div class="mc-head"><span class="mc-ico">✏️</span>Personalizzata</div>
+        <div class="mc-head"><span class="mc-ico"><i class="ic" data-ic="pen"></i></span>Personalizzata</div>
         <div class="mc-sub">La tua, modificabile</div>
         <svg class="mc-prev" viewBox="0 0 200 64" preserveAspectRatio="none"></svg>
         <span class="badge hidden">● sulla centralina</span>
@@ -398,7 +408,7 @@
           <span><i style="background:var(--lim)"></i>limitatore</span>
           <span><i style="background:var(--ok);width:8px;height:8px;border-radius:50%"></i>motore ora</span>
         </div>
-        <div id="dragHint" class="hint hidden">👆 Trascina i punti sul grafico: su/giù cambia i gradi (mezzo grado alla volta), destra/sinistra cambia i giri.</div>
+        <div id="dragHint" class="hint hidden"><i class="ic" data-ic="move"></i> Trascina i punti sul grafico: su/giù cambia i gradi (mezzo grado alla volta), destra/sinistra cambia i giri.</div>
         <div class="kv" id="mdKv"></div>
         <div id="mdPts" class="ptchips"></div>
         <div id="mapErr" class="banner bad hidden" style="margin:10px 0 0"></div>
@@ -414,25 +424,25 @@
             <tbody id="mapBody"></tbody>
           </table>
           <div class="row" style="margin-top:8px">
-            <button id="btnAddPt" class="grow small">➕ Punto</button>
+            <button id="btnAddPt" class="grow small"><i class="ic" data-ic="plus"></i>Punto</button>
             <button id="btnSortPt" class="small">Ordina</button>
           </div>
           <div class="row" style="margin-top:10px">
             <span class="muted">Parti da:</span>
-            <button class="small" data-copy="street">🛣️ Stradale</button>
-            <button class="small" data-copy="sport">🏁 Sportiva</button>
-            <button class="small" data-copy="dev" id="btnCopyDev">📟 Centralina</button>
+            <button class="small" data-copy="street"><i class="ic" data-ic="road"></i>Stradale</button>
+            <button class="small" data-copy="sport"><i class="ic" data-ic="flag"></i>Sportiva</button>
+            <button class="small" data-copy="dev" id="btnCopyDev"><i class="ic" data-ic="chip"></i>Centralina</button>
           </div>
           <p class="muted" style="margin-bottom:0">Viene salvata su questo telefono automaticamente.</p>
         </div>
 
         <div class="card">
           <h2>Invia</h2>
-          <button id="btnSendMap" class="primary" style="width:100%">📤 Invia alla centralina</button>
+          <button id="btnSendMap" class="primary" style="width:100%"><i class="ic" data-ic="send"></i>Invia alla centralina</button>
           <p class="muted" id="sendHint">Manda curva e limitatore e li salva in memoria. Il motore deve essere spento.</p>
           <div id="mapMsgs" class="msgs"></div>
         </div>
-        <div class="banner info" style="font-size:13px">💡 Cambia <b>1° alla volta</b> e controlla candela e temperatura. Troppo anticipo agli alti regimi fora il pistone.</div>
+        <div class="banner info" style="font-size:13px"><i class="ic" data-ic="bulb"></i> Cambia <b>1° alla volta</b> e controlla candela e temperatura. Troppo anticipo agli alti regimi fora il pistone.</div>
       </div>
     </div>
   </section>
@@ -452,8 +462,8 @@
       <div id="engErr" class="banner bad hidden" style="margin:10px 0 0"></div>
     </div>
     <div class="row" style="margin-bottom:12px">
-      <button id="btnRead" class="grow" data-conn>⬇️ Rileggi</button>
-      <button id="btnSave" class="primary grow" data-conn>💾 Salva sulla centralina</button>
+      <button id="btnRead" class="grow" data-conn><i class="ic" data-ic="download"></i>Rileggi</button>
+      <button id="btnSave" class="primary grow" data-conn><i class="ic" data-ic="save"></i>Salva sulla centralina</button>
     </div>
     <div id="saveMsgs" class="card msgs"></div>
     <div class="card">
@@ -466,7 +476,7 @@
   <!-- ===================== STATISTICHE ===================== -->
   <section id="tab-stat" class="tab">
     <div class="row" style="margin-bottom:12px">
-      <button id="btnStats" class="primary grow" data-conn>⬇️ Leggi dati di marcia</button>
+      <button id="btnStats" class="primary grow" data-conn><i class="ic" data-ic="download"></i>Leggi dati di marcia</button>
       <button id="btnZero" class="danger" data-conn>Azzera</button>
     </div>
     <div id="statMsg" class="banner hidden"></div>
@@ -811,17 +821,44 @@ const Cdi = {
 };
 
 /* =====================================================================
+   ICONE a linea (stesso stile del logo e del menu): ic('nome') restituisce l'svg
+   ===================================================================== */
+const ICONS = {
+  bt: '<path d="M7 7l10 10-5 5V2l5 5L7 17"/>',
+  flask: '<path d="M9 3h6M10 3v6l-5.2 9.2A1.9 1.9 0 0 0 6.5 21h11a1.9 1.9 0 0 0 1.7-2.8L14 9V3"/><path d="M7.5 15h9"/>',
+  play: '<path d="M7 4.5l12 7.5-12 7.5z"/>',
+  stop: '<rect x="6" y="6" width="12" height="12" rx="2"/>',
+  refresh: '<path d="M20 12a8 8 0 1 1-2.4-5.7L20 8.5"/><path d="M20 3.5v5h-5"/>',
+  road: '<path d="M8.5 3L5 21M15.5 3L19 21"/><path d="M12 4v2.5M12 10.5v3M12 17.5V20"/>',
+  flag: '<path d="M5 21V4"/><path d="M5 4h13l-2.5 4.5L18 13H5"/>',
+  pen: '<path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 3L8 18.5z"/><path d="M13.5 7l3 3"/>',
+  move: '<path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  chip: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.5 2.5v3.5M14.5 2.5v3.5M9.5 18v3.5M14.5 18v3.5M2.5 9.5H6M2.5 14.5H6M18 9.5h3.5M18 14.5h3.5"/>',
+  send: '<path d="M21 3L10 14"/><path d="M21 3l-6.5 18-4.5-7-7-4.5z"/>',
+  bulb: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',
+  download: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+  save: '<path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7"/>',
+  alert: '<path d="M12 3.5l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5h.01"/>',
+  ban: '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
+  trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'
+};
+const ic = n => `<i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] || ''}</svg></i>`;
+document.querySelectorAll('[data-ic]').forEach(el => { el.outerHTML = ic(el.dataset.ic); });
+
+/* =====================================================================
    MAPPE: due preimpostate + una personalizzata (salvata sul telefono)
    ===================================================================== */
 const P = (r, a) => ({ r, a10: Math.round(a * 10) });
 const MAPS = {
-  street: { name: 'Stradale', ico: '🛣️', color: 'var(--street)', limit: 12500, hyst: 200,
+  street: { name: 'Stradale', ico: 'road', color: 'var(--street)', limit: 12500, hyst: 200,
     desc: 'La curva prudente del README. Adatta a motore originale e uso quotidiano: anticipo massimo 18° ai medi, si ritira dolcemente agli alti.',
     pts: [P(1000, 14), P(3000, 17), P(6000, 18), P(8500, 17), P(10000, 14), P(11500, 11), P(13000, 9)] },
-  sport: { name: 'Sportiva', ico: '🏁', color: 'var(--sport)', limit: 13000, hyst: 200,
+  sport: { name: 'Sportiva', ico: 'flag', color: 'var(--sport)', limit: 13000, hyst: 200,
     desc: 'Per AM6 con espansione o gruppo termico elaborato: stesso anticipo ai medi, ritarda di più agli alti (allunga e protegge il pistone), limitatore 13000. Punto di partenza da verificare con la strobo.',
     pts: [P(1000, 14), P(3000, 17), P(5500, 18), P(7500, 16.5), P(9000, 13.5), P(10500, 10.5), P(12000, 8.5), P(13000, 7.5)] },
-  custom: { name: 'Personalizzata', ico: '✏️', color: 'var(--custom)',
+  custom: { name: 'Personalizzata', ico: 'pen', color: 'var(--custom)',
     desc: 'La tua mappa: modifica i punti nella tabella o trascinali sul grafico. Resta salvata su questo telefono.' }
 };
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -906,9 +943,9 @@ $('#btnDisconnect').onclick = () => { if (link) link.close(); };
 $('#demoEngine').onclick = () => {
   link.engineOn = !link.engineOn;
   if (link.engineOn) { link.engineT = 0; link.rpm = 1200; }
-  $('#demoEngine').textContent = link.engineOn ? '⏹️ Spegni motore finto' : '▶️ Accendi motore finto';
+  $('#demoEngine').innerHTML = link.engineOn ? ic('stop') + 'Spegni motore finto' : ic('play') + 'Accendi motore finto';
 };
-$('#demoReset').onclick = () => { link.engineOn = false; $('#demoEngine').textContent = '▶️ Accendi motore finto'; link.boot(false); };
+$('#demoReset').onclick = () => { link.engineOn = false; $('#demoEngine').innerHTML = ic('play') + 'Accendi motore finto'; link.boot(false); };
 
 // se il flusso dati si ferma (es. l'Arduino si è riavviato) lo riaccende
 setInterval(() => { if (connected && !Cdi.busy && now() - Cdi.lastCsv > 2500) Cdi.ensureMonitor(); }, 1000);
@@ -976,8 +1013,8 @@ function refreshDash() {
     lastRunning = run;
     document.querySelectorAll('.runBanner').forEach(b => {
       b.className = 'runBanner banner ' + (run ? 'bad' : 'warn') + (connected || run ? '' : ' hidden');
-      b.innerHTML = run ? '⛔ <b>Motore acceso</b>: la centralina rifiuta le modifiche. Spegni il motore per salvare.'
-                        : '⚠️ Le modifiche si salvano <b>solo a motore spento</b>.';
+      b.innerHTML = run ? ic('ban') + ' <b>Motore acceso</b>: la centralina rifiuta le modifiche. Spegni il motore per salvare.'
+                        : ic('alert') + ' Le modifiche si salvano <b>solo a motore spento</b>.';
     });
   }
   if (curTab() === 'map' && fresh() && !drag && now() > drawAnimUntil) drawMapChart();
@@ -1047,7 +1084,7 @@ async function sendChanges(t, box) {
     say('→ W (salva in memoria)', 'tx');
     const r = await Cdi.ask('W');
     if (r !== 'Salvato.') { say('La centralina ha risposto: “' + r + '”', 'err'); return false; }
-    say(cmds.length ? `✅ Salvato! (${cmds.length} comandi)` : '✅ Salvato! (era già uguale)', 'ok');
+    say(cmds.length ? `Salvato! (${cmds.length} comandi)` : 'Salvato! (era già uguale)', 'ok');
     await loadConfig(null);
     return true;
   } catch (e) { say(e.message, 'err'); return false; }
@@ -1174,7 +1211,7 @@ function curveSvg(m, o) {
   if (o.ref && cfgDev && cfgDev.pts.length) s += `<polyline fill="none" stroke="#8d929b" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="5 4" points="${pl(cfgDev.pts, true)}"/>`;
   if (pts.length) {
     const p = pl(pts, !o.mini);
-    s += `<polygon points="${x(0)},${g.H - g.B} ${p} ${x(g.xmax)},${g.H - g.B}" style="fill:${o.color}" opacity=".13"/>`;
+    s += `<polygon points="${x(0)},${g.H - g.B} ${p} ${x(g.xmax)},${g.H - g.B}" style="fill:${o.color}" opacity=".13"${o.anim ? ' class="fade-in"' : ''}/>`;
     s += `<polyline fill="none" style="stroke:${o.color}" stroke-width="${o.mini ? 2 : 2.5}" stroke-linejoin="round" points="${p}"${o.anim ? ' class="draw-in" pathLength="1"' : ''}/>`;
     if (!o.mini) m.pts.forEach((pt, i) => {
       if (!ok(pt)) return;
@@ -1202,12 +1239,12 @@ function renderMaps() {
   // chip sul cruscotto
   const chip = $('#dMapChip');
   if (!cfgDev) { $('#dMap').textContent = 'Mappa: collegati per vederla'; chip.style.removeProperty('--mc'); }
-  else if (act) { $('#dMap').textContent = 'Mappa: ' + MAPS[act].ico + ' ' + MAPS[act].name; chip.style.setProperty('--mc', MAPS[act].color); }
+  else if (act) { $('#dMap').innerHTML = 'Mappa: ' + ic(MAPS[act].ico) + ' ' + MAPS[act].name; chip.style.setProperty('--mc', MAPS[act].color); }
   else { $('#dMap').textContent = 'Mappa: non salvata nell\'app'; chip.style.setProperty('--mc', '#8d929b'); }
 
   const m = mapData(selMap), meta = MAPS[selMap], isC = selMap === 'custom';
   $('#mapDetail').style.setProperty('--mc', meta.color);
-  $('#mdTitle').textContent = meta.ico + ' ' + meta.name;
+  $('#mdTitle').innerHTML = ic(meta.ico) + ' ' + meta.name;
   $('#mdDesc').textContent = meta.desc;
   $('#mdActive').classList.toggle('hidden', selMap !== act);
   $('#mapChart').classList.toggle('editable', isC);
@@ -1228,7 +1265,7 @@ function checkMap() {
   box.innerHTML = errs.concat(warns).map(x => '• ' + x).join('<br>');
   const b = $('#btnSendMap'), on = sameMap(m);
   b.disabled = !connected || !cfgDev || errs.length > 0 || on;
-  b.textContent = on ? '✅ Già sulla centralina' : `📤 Invia “${MAPS[selMap].name}” alla centralina`;
+  b.innerHTML = on ? ic('check') + 'Già sulla centralina' : ic('send') + `Invia “${MAPS[selMap].name}” alla centralina`;
   $('#sendHint').textContent = !connected ? 'Collega la centralina per inviare la mappa.' : errs.length ? 'Correggi gli errori in rosso prima di inviare.' : 'Manda curva e limitatore e li salva in memoria. Il motore deve essere spento.';
   drawMapChart();
 }
@@ -1248,7 +1285,7 @@ function renderTable() {
   custom.pts.forEach((p, i) => {
     const tr = document.createElement('tr'); tr.dataset.i = i; if (i === selRow) tr.className = 'selrow';
     tr.innerHTML = `<td class="muted">${i + 1}</td><td><input class="r" inputmode="numeric" value="${isFinite(p.r) ? p.r : ''}"></td><td><input class="a" inputmode="decimal" value="${isFinite(p.a10) ? fmt1(p.a10).replace('.', ',') : ''}"></td>
-      <td style="white-space:nowrap"><button class="m">−</button> <button class="p">+</button></td><td><button class="x" title="togli">🗑</button></td>`;
+      <td style="white-space:nowrap"><button class="m">−</button> <button class="p">+</button></td><td><button class="x" title="togli">${ic('trash')}</button></td>`;
     const rI = tr.querySelector('.r'), aI = tr.querySelector('.a');
     rI.oninput = () => { p.r = Math.round(num(rI.value)); customChanged(); };
     aI.oninput = () => { p.a10 = Math.round(num(aI.value) * 10); customChanged(); };
