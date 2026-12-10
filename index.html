@@ -529,7 +529,8 @@ class BleLink {
   async choose(all) {
     const opts = all
       ? { acceptAllDevices: true, optionalServices: [SVC] }
-      : { filters: [{ services: [SVC] }, { namePrefix: 'CDI' }, { namePrefix: 'HM' }, { namePrefix: 'BT05' }, { namePrefix: 'MLT' }, { namePrefix: 'DSD' }], optionalServices: [SVC] };
+      // solo il filtro per servizio: Bluefy (iPhone) rifiuta i filtri per nome con "errore 2"
+      : { filters: [{ services: [SVC] }] };
     this.dev = await navigator.bluetooth.requestDevice(opts);
     this.dev.addEventListener('gattserverdisconnected', () => { this.ch = null; if (this.onDisconnect) this.onDisconnect(); });
   }
