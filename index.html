@@ -517,7 +517,8 @@
 const $ = s => document.querySelector(s);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const now = () => performance.now();
-const SVC = 0xffe0, CHR = 0xffe1;
+// UUID scritti per intero: alcuni browser per iPhone (Bluefy) non accettano la forma numerica corta
+const SVC = '0000ffe0-0000-1000-8000-00805f9b34fb', CHR = '0000ffe1-0000-1000-8000-00805f9b34fb';
 
 /* =====================================================================
    COLLEGAMENTO BLUETOOTH (modulo HM-10: servizio FFE0, caratteristica FFE1)
@@ -528,7 +529,7 @@ class BleLink {
   async choose(all) {
     const opts = all
       ? { acceptAllDevices: true, optionalServices: [SVC] }
-      : { filters: [{ services: [SVC] }, { namePrefix: 'CDI' }, { namePrefix: 'HM' }, { namePrefix: 'BT05' }, { namePrefix: 'MLT' }], optionalServices: [SVC] };
+      : { filters: [{ services: [SVC] }, { namePrefix: 'CDI' }, { namePrefix: 'HM' }, { namePrefix: 'BT05' }, { namePrefix: 'MLT' }, { namePrefix: 'DSD' }], optionalServices: [SVC] };
     this.dev = await navigator.bluetooth.requestDevice(opts);
     this.dev.addEventListener('gattserverdisconnected', () => { this.ch = null; if (this.onDisconnect) this.onDisconnect(); });
   }
