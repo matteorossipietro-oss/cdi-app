@@ -936,7 +936,10 @@ async function connect(kind) {
       setStatus('off', 'Errore');
       const what = [e && e.name, e && e.message, e && e.code].filter(x => x !== undefined && x !== '').join(' · ') || String(e);
       log('Errore durante: ' + step + ' → ' + what, 'err');
-      alert('Collegamento non riuscito.\nPasso: ' + step + '\nErrore: ' + what);
+      const hint = (String(e) === '2' || what === '2')
+        ? '\n\nIl telefono non dà a questo browser il permesso di usare il Bluetooth.\nVai in Impostazioni → Privacy e sicurezza → Bluetooth e attiva Bluefy, poi chiudi e riapri Bluefy.'
+        : '';
+      alert('Collegamento non riuscito.\nPasso: ' + step + '\nErrore: ' + what + hint);
     }
     updateConnUI();
   }
