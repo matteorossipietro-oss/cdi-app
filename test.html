@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test Bluetooth</title>
+<style>
+body{font:17px/1.5 system-ui,sans-serif;background:#0b0c0e;color:#eef0f3;margin:0;padding:18px}
+h1{font-size:22px;margin:0 0 12px}
+button{display:block;width:100%;margin:10px 0;padding:16px;font-size:17px;border-radius:12px;border:1px solid #444;background:#1a1c21;color:#eef0f3}
+#out{white-space:pre-wrap;background:#121317;border:1px solid #333;border-radius:12px;padding:12px;font:14px/1.5 ui-monospace,monospace;min-height:120px}
+</style></head><body>
+<h1>Test Bluetooth</h1>
+<button id="b1">1 · Il Bluetooth è disponibile?</button>
+<button id="b2">2 · Cerca TUTTI i dispositivi</button>
+<button id="b3">3 · Cerca il modulo HM-10 (FFE0)</button>
+<div id="out">Premi i pulsanti in ordine e manda uno screenshot.</div>
+<script>
+const out = document.getElementById('out');
+const log = t => { out.textContent += '\n' + t; };
+const desc = e => {
+  if (e === null || e === undefined) return String(e);
+  if (typeof e !== 'object') return typeof e + ': ' + String(e);
+  const o = {};
+  for (const k of Object.getOwnPropertyNames(e)) o[k] = e[k];
+  return (e.constructor && e.constructor.name || 'oggetto') + ' ' + JSON.stringify(o) + ' | ' + String(e);
+};
+out.textContent = 'navigator.bluetooth: ' + (navigator.bluetooth ? 'presente' : 'ASSENTE') +
+  '\nbrowser: ' + navigator.userAgent;
+document.getElementById('b1').onclick = async () => {
+  try { log('getAvailability: ' + (navigator.bluetooth.getAvailability ? await navigator.bluetooth.getAvailability() : 'funzione assente')); }
+  catch (e) { log('getAvailability ERRORE: ' + desc(e)); }
+};
+async function req(opts, label) {
+  log('--- ' + label);
+  try {
+    const d = await navigator.bluetooth.requestDevice(opts);
+    log('scelto: ' + (d.name || '(senza nome)') + '  id=' + d.id);
+    log('connessione...');
+    const g = await d.gatt.connect();
+    log('connesso. servizi:');
+    try { const ss = await g.getPrimaryServices(); ss.forEach(s => log('  ' + s.uuid)); }
+    catch (e) { log('getPrimaryServices ERRORE: ' + desc(e)); }
+    g.disconnect();
+  } catch (e) { log('ERRORE: ' + desc(e)); }
+}
+document.getElementById('b2').onclick = () => req({ acceptAllDevices: true, optionalServices: ['0000ffe0-0000-1000-8000-00805f9b34fb'] }, 'tutti');
+document.getElementById('b3').onclick = () => req({ filters: [{ services: ['0000ffe0-0000-1000-8000-00805f9b34fb'] }] }, 'FFE0');
+</script></body></html>
