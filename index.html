@@ -532,10 +532,14 @@ class BleLink {
     this.dev = await navigator.bluetooth.requestDevice(opts);
     this.dev.addEventListener('gattserverdisconnected', () => { this.ch = null; if (this.onDisconnect) this.onDisconnect(); });
   }
-  async open() {
+  async open(step = () => {}) {
+    step('connessione Bluetooth (GATT)');
     const gatt = await this.dev.gatt.connect();
+    step('ricerca servizio FFE0');
     const svc = await gatt.getPrimaryService(SVC);
+    step('ricerca caratteristica FFE1');
     this.ch = await svc.getCharacteristic(CHR);
+    step('attivazione notifiche FFE1');
     this.ch.addEventListener('characteristicvaluechanged', e => {
       const v = e.target.value;
       const t = this.dec.decode(new Uint8Array(v.buffer, v.byteOffset, v.byteLength), { stream: true });
@@ -910,11 +914,13 @@ async function connect(kind) {
     connected = false; cfgDev = null; setStatus('off', 'Connessione persa'); updateConnUI();
     log('--- connessione chiusa ---', 'sys');
   };
+  let step = 'scelta del dispositivo';
   try {
     setStatus('wait', 'Scelta del dispositivo…');
     await link.choose(kind === 'all');
+    step = 'collegamento a ' + link.name;
     setStatus('wait', 'Collegamento…');
-    await link.open();
+    await link.open(s => { step = s; });
     connected = true; sessionMax = 0; hist.length = 0;
     setStatus('on', link.name);
     log('--- collegato a ' + link.name + ' ---', 'sys');
@@ -925,7 +931,12 @@ async function connect(kind) {
   } catch (e) {
     connected = false;
     if (e && e.name === 'NotFoundError') setStatus('', 'Non collegato');
-    else { setStatus('off', 'Errore'); alert('Collegamento non riuscito:\n' + (e.message || e)); }
+    else {
+      setStatus('off', 'Errore');
+      const what = [e && e.name, e && e.message, e && e.code].filter(x => x !== undefined && x !== '').join(' · ') || String(e);
+      log('Errore durante: ' + step + ' → ' + what, 'err');
+      alert('Collegamento non riuscito.\nPasso: ' + step + '\nErrore: ' + what);
+    }
     updateConnUI();
   }
 }
